@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Portfolio of Mark Z. Wang — Applied Statistics & Data Science graduate student at UCLA and Operations Research Analyst at the United States Space Force."
+      content="Portfolio of Mark Z. Wang — graduate student at UCLA working on learning-based control and optimization for physical systems, and Operations Research Analyst at the United States Space Force."
     />
     <title>Mark Z. Wang | Portfolio</title>
-    <link rel="preconnect" href="https://avatars.githubusercontent.com" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -19,11 +18,13 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <!-- <a href="#news">News</a> -->
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
-        <a href="Wang_Mark_Resume.pdf" target="_blank" rel="noreferrer noopener">Resume</a>
+        <a href="Wang_Mark_CV.pdf" target="_blank" rel="noreferrer noopener">CV</a>
       </nav>
     </header>
 
@@ -34,11 +35,13 @@
           <!-- <h1>Mathematics, statistics, and data science.</h1> -->
           <p class="hero-lede">
             I'm Mark Z. Wang, a graduate student in Applied Statistics &amp; Data Science at UCLA
-            and an Operations Research Analyst at the United States Space Force, with research interests 
-            in stochastic and dynamical systems, constrained optimization, and deep reinforcement learning.
+            and an Operations Research Analyst at the United States Space Force. My research is on
+            learning-based control and optimization for physical systems: optimal control, PDE-constrained
+            optimization, differentiable simulation, and model-based reinforcement learning.
           </p>
           <div class="hero-actions" aria-label="Portfolio actions">
             <a class="button primary" href="#publications">Publications</a>
+            <a class="button secondary" href="https://scholar.google.com/citations?user=XDwNjCAAAAAJ&amp;hl=en">Google Scholar</a>
             <a class="button secondary" href="https://www.linkedin.com/in/mark-z-wang/">LinkedIn</a>
             <a class="button secondary" href="https://github.com/markw56127">GitHub</a>
           </div>
@@ -52,8 +55,8 @@
         >
           <img
             class="avatar"
-            src="https://avatars.githubusercontent.com/markw56127"
-            alt="GitHub avatar for Mark Z. Wang"
+            src="headshot.jpg"
+            alt="Photo of Mark Z. Wang"
           />
           <div>
             <p class="profile-name">Mark Z. Wang</p>
@@ -85,14 +88,95 @@
           <p>
             I am a graduate student in the Statistics &amp; Data Science Department at UCLA (intended graduation: December 2026) and an
             Operations Research Analyst at the United States Space Force. I received my B.A. in
-            Honors Mathematics from Pitzer College in May 2025.
+            Mathematics with Honors from Pitzer College in May 2025.
           </p>
           <p>
-            My research focuses on numerical methods and data science applied to partial differential
-            equations (PDEs), with an emphasis on constrained optimization. Current projects span
-            plasma physics for nuclear fusion, epidemiological modeling of environmentally transmitted
-            diseases, shape optimization under PDE constraint, and quantitative finance.
+            My research uses optimization to control systems described by physical models, and asks how
+            learning-based controllers can stay efficient and reliable when those models are approximate.
+            For my master's thesis with Professor Yuhua Zhu, I built a differentiable kinetic plasma simulator
+            and trained feedback controllers by differentiating through it. Earlier work applied optimal control
+            to an epidemic model and PDE-constrained shape optimization to torsion functions.
           </p>
+        </div>
+      </section>
+
+      <!--
+      NEWS SECTION (hidden). To show it: delete this comment wrapper and the one
+      around the "News" link in the nav. Add newest items first; copy a
+      <article class="pub-item"> block for each new item.
+
+      <section class="section" id="news">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Updates</p>
+            <h2>News</h2>
+          </div>
+        </div>
+        <div class="pub-list">
+          <div class="pub-group">
+            <article class="pub-item">
+              <span class="pub-year">Mon YYYY</span>
+              <div class="pub-content">
+                <p class="pub-title">Headline, e.g. paper posted to arXiv or talk accepted</p>
+                <p class="pub-meta">One line of detail, with a link if there is one.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      -->
+
+      <section class="section" id="research">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Current Work</p>
+            <h2>Research Projects</h2>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div>
+              <h3>Learning-Based Control of Kinetic Plasmas</h3>
+              <p>Master's thesis at UCLA with Professor Yuhua Zhu. I built a differentiable Vlasov–Poisson simulator in JAX and replicated a 2025 study on suppressing a plasma instability, finding that its gradient approximation drops a term about as large as the gradient itself. Feedback policies trained by differentiating through the simulator reach 3,192× lower perturbation energy than the published method under randomized initial states and disturbances. I am now extending this work to plasma shape and vertical-position control on EPFL's MEQ tokamak simulator.</p>
+            </div>
+            <div class="project-meta">
+              <span class="tag">Optimal Control</span>
+              <span class="tag">Differentiable Simulation</span>
+              <span class="tag">Reinforcement Learning</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <h3>Modeling and Control of Legionnaires' Disease</h3>
+              <p>With Professors Christina Edholm and Lihong Zhao. I developed SEIR-type models of an environmentally transmitted outbreak, fit them to epidemic data within 7% error, and used global sensitivity analysis and optimal control to identify the parameters driving outbreak dynamics and compare management options. Published in Mathematical Biosciences and Engineering (2025); an ODE-feedback extension is in preparation.</p>
+            </div>
+            <div class="project-meta">
+              <span class="tag">Optimal Control</span>
+              <span class="tag">Sensitivity Analysis</span>
+              <span class="tag">Mathematical Biology</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <h3>Shape Optimization for the Torsion Function</h3>
+              <p>Honors thesis with Professor Chiu-Yen Kao. I built PDE solvers and shape optimizers for the torsion function on convex polygons, derived the analytic gradient-bound optimum for isosceles triangles, and extended it numerically to general triangles. A level-set manuscript is in preparation.</p>
+            </div>
+            <div class="project-meta">
+              <span class="tag">PDE-Constrained Optimization</span>
+              <span class="tag">Shape Optimization</span>
+              <span class="tag">Numerical PDEs</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div>
+              <h3>The Modular j-Function on the Real Line</h3>
+              <p>Two years of undergraduate research at Pitzer College on Kaneko's extension of the modular j-function to the real boundary of the upper half plane. I implemented numerical methods for the extension and its regularization and studied asymptotic and structural properties of modular forms. Presented at the MAA SoCal-Nevada Sectional Meeting (2024).</p>
+            </div>
+            <div class="project-meta">
+              <span class="tag">Number Theory</span>
+              <span class="tag">Numerical Analysis</span>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -114,22 +198,6 @@
               <span class="pub-year">2025</span>
               <div class="pub-content">
                 <p class="pub-title">
-                  Optimizing Gradient Bounds of Torsion Functions Among Various Shapes
-                </p>
-                <p class="pub-meta">Wang, M. Z. — Pitzer Senior Theses #237</p>
-                <a
-                  class="pub-link"
-                  href="https://scholarship.claremont.edu/pitzer_theses/237"
-                  aria-label="Read senior thesis on Claremont scholarship site"
-                >
-                  scholarship.claremont.edu ↗
-                </a>
-              </div>
-            </article>
-            <article class="pub-item">
-              <span class="pub-year">2025</span>
-              <div class="pub-content">
-                <p class="pub-title">
                   Using mathematical modeling to study the dynamics of Legionnaires' disease and
                   consider management options
                 </p>
@@ -144,6 +212,65 @@
                 >
                   10.3934/mbe.2025045 ↗
                 </a>
+                <a
+                  class="pub-link"
+                  href="https://pubmed.ncbi.nlm.nih.gov/40296810/"
+                  aria-label="View Legionnaires' disease paper on PubMed"
+                >
+                  PMID 40296810 ↗
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="pub-group">
+            <h3 class="pub-group-title">Theses</h3>
+            <article class="pub-item">
+              <span class="pub-year">2026</span>
+              <div class="pub-content">
+                <p class="pub-title">Reinforcement Learning for Plasma Control</p>
+                <p class="pub-meta">Wang, M. Z. — Master's thesis, University of California, Los Angeles (expected 2026). Advisor: Yuhua Zhu</p>
+              </div>
+            </article>
+            <article class="pub-item">
+              <span class="pub-year">2025</span>
+              <div class="pub-content">
+                <p class="pub-title">
+                  Optimizing Gradient Bounds of Torsion Functions Among Various Shapes
+                </p>
+                <p class="pub-meta">Wang, M. Z. — Honors senior thesis, Pitzer College, Pitzer Senior Theses #237. Advisor: Chiu-Yen Kao</p>
+                <a
+                  class="pub-link"
+                  href="https://scholarship.claremont.edu/pitzer_theses/237"
+                  aria-label="Read senior thesis on Claremont scholarship site"
+                >
+                  scholarship.claremont.edu ↗
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="pub-group">
+            <h3 class="pub-group-title">In Preparation</h3>
+            <article class="pub-item">
+              <span class="pub-year">2026</span>
+              <div class="pub-content">
+                <p class="pub-title">Analytic policy gradient extension of master's thesis</p>
+                <p class="pub-meta">Wang, M. Z., and Zhu, Y. — manuscript in preparation</p>
+              </div>
+            </article>
+            <article class="pub-item">
+              <span class="pub-year">2026</span>
+              <div class="pub-content">
+                <p class="pub-title">A Level Set Approach for Maximizing the Gradient of the Torsion Function</p>
+                <p class="pub-meta">Wang, M. Z., and Kao, C.-Y. — manuscript in preparation (draft available upon request)</p>
+              </div>
+            </article>
+            <article class="pub-item">
+              <span class="pub-year">2026</span>
+              <div class="pub-content">
+                <p class="pub-title">ODE-feedback loop extension of the Legionnaires' disease model</p>
+                <p class="pub-meta">Wang, M. Z., and Zhao, L. — manuscript in preparation (draft available upon request)</p>
               </div>
             </article>
           </div>
@@ -154,7 +281,7 @@
               <span class="pub-year">Sep 2025</span>
               <div class="pub-content">
                 <p class="pub-title">Optimizing Gradient Bounds for the Torsion Function Among Various Shapes — poster</p>
-                <p class="pub-meta">CCMS Poster Session</p>
+                <p class="pub-meta">CCMS Poster Session, Pomona College</p>
               </div>
             </article>
             <article class="pub-item">
@@ -178,6 +305,7 @@
               <div class="pub-content">
                 <p class="pub-title">Optimizing Gradient Bounds for the Torsion Function Among Various Shapes</p>
                 <p class="pub-meta">Claremont McKenna College Math Majors Seminar</p>
+                <a class="pub-link" href="slides/Wang_Torsion_CMC_Seminar_2025.pdf" target="_blank" rel="noreferrer noopener">Slides (PDF) ↗</a>
               </div>
             </article>
             <article class="pub-item">
@@ -201,6 +329,7 @@
               <div class="pub-content">
                 <p class="pub-title">Modeling the Dynamics of Environmentally Transmitted Diseases</p>
                 <p class="pub-meta">Joint Mathematics Meetings, Seattle, WA</p>
+                <a class="pub-link" href="slides/Wang_Legionnaires_JMM_2025.pdf" target="_blank" rel="noreferrer noopener">Slides (PDF) ↗</a>
               </div>
             </article>
             <article class="pub-item">
@@ -208,6 +337,7 @@
               <div class="pub-content">
                 <p class="pub-title">Extensions of the j-function to the real boundary of the upper half plane</p>
                 <p class="pub-meta">MAA SoCal-Nevada Sectional, Pitzer College</p>
+                <a class="pub-link" href="slides/Wang_jFunction_MAA_2024.pdf" target="_blank" rel="noreferrer noopener">Slides (PDF) ↗</a>
               </div>
             </article>
           </div>
@@ -265,21 +395,26 @@
           <h2>Subject expertise</h2>
         </div>
         <div class="skill-list" aria-label="Skills">
-          <span>Python</span>
-          <span>MATLAB</span>
-          <span>R</span>
-          <span>Mathematical Modeling</span>
-          <span>Machine Learning</span>
+          <span>Python (JAX, PyTorch, scikit-learn)</span>
+          <span>Optimal Control</span>
+          <span>PDE-Constrained Optimization</span>
+          <span>Differentiable Simulation</span>
           <span>Reinforcement Learning</span>
-          <span>Ordinary &amp; Partial Differential Equations</span>
+          <span>Stochastic Control</span>
           <span>Constrained Optimization</span>
-          <span>Numerical Methods</span>
-          <span>Operations Research</span>
+          <span>Numerical Methods for ODEs &amp; PDEs</span>
+          <span>Linear Algebra</span>
+          <span>Monte Carlo &amp; Uncertainty Quantification</span>
+          <span>Sensitivity Analysis</span>
+          <span>Machine Learning</span>
           <span>Probability &amp; Statistical Theory</span>
           <span>Stochastic Processes</span>
           <span>Bayesian &amp; Statistical Inference</span>
-          <span>Linear Algebra</span>
-          <span>Calculus</span>
+          <span>Operations Research</span>
+          <span>Mathematical Modeling</span>
+          <span>MATLAB</span>
+          <span>R</span>
+          <span>SQL</span>
         </div>
       </section>
 
@@ -290,6 +425,7 @@
         </div>
         <div class="contact-actions">
           <a class="button primary" href="mailto:mzzwang@ucla.edu">Email me</a>
+          <a class="button secondary" href="https://scholar.google.com/citations?user=XDwNjCAAAAAJ&amp;hl=en">Google Scholar</a>
           <a class="button secondary" href="https://www.linkedin.com/in/mark-z-wang/">LinkedIn</a>
           <a class="button secondary" href="https://github.com/markw56127">GitHub</a>
         </div>
