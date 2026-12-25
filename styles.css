@@ -210,30 +210,8 @@ h2 {
   color: var(--muted);
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 0;
-}
 
-.stats div {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fbfaf7;
-}
 
-.stats dt {
-  font-size: 1.45rem;
-  font-weight: 850;
-}
-
-.stats dd {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
 
 .section {
   padding: clamp(58px, 8vw, 96px) clamp(20px, 5vw, 72px);
@@ -514,10 +492,6 @@ code {
 
   h1 {
     font-size: 3.1rem;
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
   }
 
   .pub-item {
